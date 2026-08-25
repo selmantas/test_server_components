@@ -60,7 +60,8 @@ export function UnifiedSidebar() {
           </span>
           <ChevronDownIcon
             size={14}
-            className={`shrink-0 text-muted transition-transform duration-200 ${open ? "rotate-180" : ""}`}
+            /* 4px button padding + 10px = the 14px inset the server dropdown below uses. */
+            className={`mr-2.5 shrink-0 text-muted transition-transform duration-200 ${open ? "rotate-180" : ""}`}
           />
         </button>
 
