@@ -1,26 +1,85 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+/* Design tokens lifted 1:1 from the Figma file (Cloudbt-UI · node 322:18276). */
+@theme {
+  --font-sans: var(--font-mona-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-poppins), var(--font-mona-sans), ui-sans-serif, sans-serif;
+
+  --color-brand: #46ecd5;
+  --color-brand-strong: #022f2e;
+  --color-brand-accent: #00b393;
+  --color-chat: #47ebd4;
+
+  --color-ink: #1a2854;
+  --color-heading: #171717;
+  --color-muted: #525c6c;
+  --color-subtle: #8290a6;
+  --color-body: #4b5563;
+  --color-card-title: #111827;
+
+  --color-line: #ebebeb;
+  --color-stroke: #e1e5ec;
+  --color-hairline: #f5f5f5;
+  --color-track: #eef0f6;
+
+  --color-danger: #ff3338;
+  --color-danger-soft: rgba(255, 76, 76, 0.15);
+  --color-success: #29c961;
+  --color-success-soft: rgba(15, 155, 80, 0.1);
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html,
+body {
+  height: 100%;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: #ffffff;
+  color: var(--color-heading);
+  font-family: var(--font-sans);
+  font-variation-settings: "wdth" 100;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Figma's hover-state components animate on a short ease; keep it uniform. */
+@layer base {
+  button,
+  a {
+    transition:
+      background-color 150ms ease,
+      color 150ms ease,
+      border-color 150ms ease,
+      box-shadow 150ms ease,
+      transform 150ms ease;
+  }
+}
+
+@layer utilities {
+  .chat-shadow {
+    filter: drop-shadow(0px 8px 8px rgba(103, 61, 230, 0.25));
+  }
+}
+
+/* Opt-3: menu items cascade downwards when the section dropdown changes. */
+@keyframes nav-item-in {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@layer utilities {
+  .nav-item-in {
+    animation: nav-item-in 280ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nav-item-in {
+    animation: none;
+  }
 }
